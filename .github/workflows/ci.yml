@@ -43,6 +43,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: junit-api
+          # A re-run replaces the artifact of the earlier attempt; otherwise a later job could read the old one
+          overwrite: true
           path: reports/junit-api.xml
           if-no-files-found: warn
           retention-days: 30
@@ -68,6 +70,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: zap-${{ matrix.build }}
+          overwrite: true
           path: reports/zap/${{ matrix.build }}-*
           retention-days: 14
 
